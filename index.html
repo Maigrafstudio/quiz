@@ -65,7 +65,9 @@ h1::after{content:"";display:block;width:64px;height:1px;margin-top:22px;backgro
 .carte p+p{margin-top:8px}
 .offre{font-family:"Nelphim",Georgia,serif;font-style:italic;font-size:24px;line-height:1.2}
 .prix{font-size:15px;opacity:.85}
-.appel{margin-top:10px}
+/* Le bouton d'appel, sa remarque du 2 décembre sur son téléphone : le guillemet fermant restait seul en bas. Les guillemets
+   tiennent à leurs mots par des espaces insécables, le texte passe à 15 px, et deux lignes, s'il en faut deux, s'équilibrent. */
+.appel{margin-top:10px;font-size:15px;letter-spacing:.01em;padding-left:20px;padding-right:20px;text-wrap:balance}
 .note{font-size:14px;opacity:.78;margin-top:12px;text-align:center}
 .lien{align-self:center;color:var(--creme);font:400 15px Raleway,system-ui,sans-serif;background:rgba(5,8,40,.35);border:1px solid rgba(247,251,244,.3);border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;margin-top:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .dit{list-style:none;padding:0}.dit li{position:relative;padding-left:1.15em}.dit li+li{margin-top:7px}
@@ -155,7 +157,7 @@ fr: {
   retour: "← Question précédente",
   aujourdhui: "Sur ton image, aujourd'hui",
   dit: "Ce que tu m'as dit", vois: "Ce que je vois", faut: "Ce qu'il te faut",
-  appel: m => `Écris-moi « ${m} »`,
+  appel: m => `Écris-moi «\u00a0${m}\u00a0»`,
   note: "Le message est copié : colle-le dans la conversation. Je te réponds vite, avec trois petites questions pour mieux comprendre.",
   recommencer: "Refaire le test",
   pied: "Maialen · Graphiste au Pays basque, nord et sud",
@@ -225,7 +227,7 @@ eu: {
   retour: "← Aurreko galdera",
   aujourdhui: "Zure irudian, gaur",
   dit: "Erran didazuna", vois: "Ikusten dudana", faut: "Behar duzuna",
-  appel: m => `Idatz iezadazu « ${m} »`,
+  appel: m => `Idatz iezadazu «\u00a0${m}\u00a0»`,
   note: "Mezua kopiatua da: itsats ezazu elkarrizketan. Laster erantzuten dizut, hiru galdera ttikirekin, hobeki ulertzeko.",
   recommencer: "Testa berriz egin",
   pied: "Maialen · Diseinatzaile grafikoa Euskal Herrian, iparraldean eta hegoaldean",
@@ -414,7 +416,8 @@ function afficherResultat(){
   $("r-besoin").textContent = R.besoin;
   $("r-offre").textContent = R.offre;
   const message = `IEPA · ${nom}`;
-  $("r-appel").textContent = T.appel(message);
+  // à l'affichage seulement, « IEPA · » ne se coupe pas : une seconde ligne ne commence jamais par le point
+  $("r-appel").textContent = T.appel(message.replace(" · ", "\u00a0·\u00a0"));
   $("r-appel").href = `https://ig.me/m/${INSTAGRAM}`;
   $("r-appel").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(message).catch(() => {}); };
   montrer("resultat");
